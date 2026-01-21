@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header >
+    
+    <div class="header__icons">
+           <div class="header__logo" ><img src="/images/food fusion.png" alt="" class="header__image"></div>
+           <div class="header__btn--container"><button id="menu-toggle" class="header__button button"><i class="fa-solid fa-bars"></i></button></div>
+   </div>
+   <h2>Food Fusion Admin</h2>
+   <nav>
+           
+        <div class="header__nav">
+            <a href="HOMPAGE.html" class="header__nav--link"><div class="header__nav--item a">home</div></a>
+            <a href="#services__container"  class="header__nav--link"><div class="header__nav--item b">services</div></a>
+            <a href="#contact__container"  class="header__nav--link"><div class="header__nav--item">contact</div></a>
+        </div>
+            
+    </nav>
+</header>
+
+<main class="admin__dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="admin__sidebar">
+        <ul>
+            <li class="active" data-target="menuSection">Menu</li>
+            <li data-target="orderSection">Orders</li>
+            <li data-target="customerSection">Customers</li>
+            <li>Logout</li>
+        </ul>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <section class="admin__content">
+        <section id="menuSection" class="admin__section active">
+            <h3>Manage Food & Drinks</h3>
+
+            <!-- ADD FOOD FORM -->
+            <form class="admin__form">
+                <input type="text" placeholder="Food name" required class="food--type">
+                <input type="number" placeholder="Price (₦)" required class="food--price">
+                <select>
+                    <option value="">Category</option>
+                    <option>Food</option>
+                    <option>Drink</option>
+                </select>
+                <input type="file">
+                <button type="submit" class="button add">Add Item</button>
+            </form>
+
+            <!-- FOOD LIST -->
+            <div class="admin__food-list">
+                <div class="admin__food-card">
+                    <span class="admin__food--name"></span>
+                    <span class="admin__food--price"></span>
+                    <div class="actions">
+                        <button class="edit__btn">Edit</button>
+                        <button class="delete__btn">Delete</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="orderSection" class="admin__section active">
+            <h3>Orders</h3>
+
+            <div class="orders__list">
+
+                <div class="order__card">
+                    <div class="order__top">
+                        <span class="order__id">Order #1023</span>
+                        <span class="order__client">Client ID: 098</span>
+                    </div>
+
+                    <div class="order__items">
+                        <p>🍛 Amala & Ewedu × 2</p>
+                        <p>🥤 Zobo × 1</p>
+                    </div>
+
+                    <div class="order__bottom">
+                        <span class="order__total">₦3,500</span>
+
+                        <select class="order__status">
+                            <option>Pending</option>
+                            <option>Preparing</option>
+                            <option>Delivered</option>
+                            <option>Cancelled</option>
+                        </select>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </section>
+
+</main>
+<script src="foodfusion.js"></script>
+</body>
+</html>
