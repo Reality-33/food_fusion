@@ -384,16 +384,28 @@ main.form {
     width: 100%;
     max-width: 400px;
     margin:0  auto 2rem auto;
-    
     gap: 20px;  
     position: relative;
 }
-.form__group input:focus+label,.form__group input:valid+label{
-    top:-1.5px;
+select{
+    padding: 0.5rem 0.25rem;
 }
-.form__group input:invalid+label{
+
+
+.form__group:focus-within label,
+.form__group input:focus+ label,
+.form__group input:valid + label,
+
+.form__group select:valid + label {
+    top: -1.5px;
     background: white;
 }
+
+.form__group select{
+    width: 100%;
+    max-width: 400px;
+}
+
 .form__button {
     display: flex;
     justify-content: center;
@@ -410,6 +422,7 @@ main.form {
    box-sizing: border-box;
    display: flex;
    overflow:hidden;
+   background: white;
    flex-direction: row;
    justify-content: center;
    align-items: center;
