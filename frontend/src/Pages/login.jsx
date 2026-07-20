@@ -49,7 +49,8 @@ export default function Login() {
       userData.role === "client" ? navigate("/user") : navigate("/admin");
     } catch (err) {
       setError("Invalid email or password.");
-      console.error(err.message);
+      console.error(err);
+alert(err.message);
     }
   };
 
