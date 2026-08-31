@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import foodfusion from "../assets/foodfusion.png";
+import Logo from "../components/logo";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { doc, getDoc } from "firebase/firestore";
 import { auth, db } from "../firebase";
+import { FaEye, FaEyeSlash } from "react-icons/fa";
+import { motion } from "framer-motion";
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -11,6 +13,7 @@ export default function Login() {
   const [role, setRole] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
   const [error, setError] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
@@ -50,19 +53,19 @@ export default function Login() {
     } catch (err) {
       setError("Invalid email or password.");
       console.error(err);
-alert(err.message);
+      alert(err.message);
     }
   };
 
   return (
-    <>
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.4 }}
+    >
       <header>
         <div className="header__icons">
-          <div className="header__logo">
-            <Link to="/">
-              <img src={foodfusion} alt="" className="header__image" />
-            </Link>
-          </div>
+           <Logo/>
           <div className="header__btn--container">
             <button className="button" onClick={() => setMenuOpen(!menuOpen)}>
               <i className="fa-solid fa-bars"></i>
@@ -114,15 +117,22 @@ alert(err.message);
               <label htmlFor="email">Email Address</label>
             </div>
 
-            <div className="form__group">
+            <div className="form__group password">
               <input
-                type="password"
+                type={showPassword ? "text" : "password"}
                 id="password"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
               />
               <label htmlFor="password">Password</label>
+              <span
+                onClick={() => {
+                  setShowPassword(!showPassword);
+                }}
+              >
+                {showPassword ? <FaEyeSlash /> : <FaEye />}
+              </span>
             </div>
 
             <div className="form__group">
@@ -158,6 +168,6 @@ alert(err.message);
           </form>
         </div>
       </main>
-    </>
+    </motion.div>
   );
 }

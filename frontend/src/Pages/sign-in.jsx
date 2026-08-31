@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import foodfusion from "../assets/foodfusion.png";
+import Logo from "../components/logo";
 import { createUserWithEmailAndPassword } from "firebase/auth";
 import { doc, setDoc } from "firebase/firestore";
 import { auth, db } from "../firebase";
+import { motion } from "framer-motion";
 
 const fields = [
   { id: "fname", label: "First Name", type: "text" },
@@ -43,12 +44,13 @@ export default function SignIn() {
   };
 
   return (
-    <>
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.4 }}>
       <header>
         <div className="header__icons">
-          <div className="header__logo">
-            <Link to="/"><img src={foodfusion} alt="" className="header__image" /></Link>
-          </div>
+          <Logo/>
           <div className="header__btn--container">
             <button className="button" onClick={() => setMenuOpen(!menuOpen)}>
               <i className="fa-solid fa-bars"></i>
@@ -102,6 +104,6 @@ export default function SignIn() {
           </form>
         </div>
       </main>
-    </>
+    </motion.div>
   );
 }

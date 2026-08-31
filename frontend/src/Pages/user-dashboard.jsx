@@ -2,8 +2,16 @@ import { Link, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { collection, onSnapshot, addDoc } from "firebase/firestore";
 import { db } from "../firebase";
-import { FaCartArrowDown, FaChevronDown, FaChevronUp, FaArrowUp, FaSearch, FaSignOutAlt } from "react-icons/fa";
-import foodfusion from "../assets/foodfusion.png";
+import { AnimatePresence, motion } from "framer-motion";
+import {
+  FaCartArrowDown,
+  FaChevronDown,
+  FaChevronUp,
+  FaArrowUp,
+  FaSearch,
+  FaSignOutAlt,
+} from "react-icons/fa";
+import Logo from "../components/logo";
 
 export default function User() {
   const [cart, setCart] = useState([]);
@@ -85,12 +93,14 @@ export default function User() {
   };
 
   return (
-    <>
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.4 }}
+    >
       <header>
         <div className="header__icons">
-          <div className="header__logo">
-            <Link to="/"><img src={foodfusion} alt="" className="header__image" /></Link>
-          </div>
+          <Logo />
           <div className="header__btn--container">
             <button className="button" onClick={() => setMenuOpen(!menuOpen)}>
               <i className="fa-solid fa-bars"></i>
@@ -107,19 +117,35 @@ export default function User() {
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search the menu…"
             />
-            <select id="category" value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value)}>
+            <select
+              id="category"
+              value={categoryFilter}
+              onChange={(e) => setCategoryFilter(e.target.value)}
+            >
               <option value="">All</option>
               <option value="Food">Food</option>
               <option value="Drink">Drink</option>
             </select>
-            <div className="header__search--icon"><FaSearch /></div>
+            <div className="header__search--icon">
+              <FaSearch />
+            </div>
           </div>
 
           <div className={`header__nav${menuOpen ? " show-links" : ""}`}>
-            <Link to="/" className="header__nav--link"><div className="header__nav--item">Home</div></Link>
-            <Link to="/#services__container" className="header__nav--link"><div className="header__nav--item">Services</div></Link>
-            <Link to="/#contact__container" className="header__nav--link"><div className="header__nav--item">Contact</div></Link>
-            <button className="button" onClick={handleLogout} style={{ gap: "0.4rem" }}>
+            <Link to="/" className="header__nav--link">
+              <div className="header__nav--item">Home</div>
+            </Link>
+            <Link to="/#services__container" className="header__nav--link">
+              <div className="header__nav--item">Services</div>
+            </Link>
+            <Link to="/#contact__container" className="header__nav--link">
+              <div className="header__nav--item">Contact</div>
+            </Link>
+            <button
+              className="button"
+              onClick={handleLogout}
+              style={{ gap: "0.4rem" }}
+            >
               <FaSignOutAlt /> Log out
             </button>
           </div>
@@ -129,7 +155,6 @@ export default function User() {
       <div className="dashboard">
         {/* LEFT COLUMN */}
         <div className="client__center">
-
           {/* Mobile search */}
           <div className="main__search">
             <FaSearch className="main__search--icon" />
@@ -142,125 +167,224 @@ export default function User() {
           </div>
 
           {/* Profile card */}
-          <div className="client__center--main">
+          <motion.div
+            className="client__center"
+            initial={{ x: -30, opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+            transition={{ duration: 0.4, ease: "easeOut" }}
+          >
             <img
               className="avatar"
               src={`https://api.dicebear.com/7.x/initials/svg?seed=${user?.fname}%20${user?.lname}&backgroundColor=8B6914&textColor=F5F0E8`}
               alt="Avatar"
             />
             <div className="client__details">
-              <span className="client__name">{user?.fname} {user?.lname}</span>
-              <span className="client__id">{user?.uid}</span>
+              <span className="client__name">
+                {user?.fname} {user?.lname}
+              </span>
+             
 
               {/* Cart icon */}
-              <span
-                style={{ cursor: "pointer", position: "relative", display: "inline-flex", alignItems: "center", gap: "0.4rem", color: "var(--gold)", marginTop: "0.5rem" }}
+              <button
+                style={{
+                  cursor: "pointer",
+                  position: "relative",
+                  display: "inline-flex",
+                  padding: "2px",
+                  alignItems: "center",
+                  gap: "0.4rem",
+                  color: "var(--gold)",
+                  marginTop: "0.5rem",
+                }}
                 onClick={() => setShowCart(!showCart)}
               >
                 <FaCartArrowDown />
-                <span style={{ fontSize: "0.8rem", color: "var(--text-secondary)" }}>
+                <span
+                  style={{ fontSize: "0.8rem", color: "var(--text-secondary)" }}
+                >
                   {cart.length} {cart.length === 1 ? "item" : "items"}
                 </span>
                 {cart.length > 0 && (
-                  <span style={{
-                    position: "absolute", top: "-8px", right: "-8px",
-                    background: "var(--gold)", color: "var(--black)",
-                    borderRadius: "50%", width: "16px", height: "16px",
-                    fontSize: "0.65rem", display: "flex",
-                    alignItems: "center", justifyContent: "center", fontWeight: 700,
-                  }}>
+                  <span
+                    style={{
+                      position: "absolute",
+                      top: "-8px",
+                      right: "-8px",
+                      background: "var(--gold)",
+                      color: "var(--black)",
+                      borderRadius: "50%",
+                      width: "16px",
+                      height: "16px",
+                      fontSize: "0.65rem",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      fontWeight: 700,
+                    }}
+                  >
                     {cart.length}
                   </span>
                 )}
-              </span>
+              </button>
             </div>
-          </div>
+          </motion.div>
 
           {/* Cart dropdown */}
-          {showCart && (
-            <div className="cart__dropdown">
-              <h3>Your Order</h3>
-              {cart.length === 0 ? (
-                <p style={{ color: "var(--text-muted)", fontSize: "0.875rem" }}>Your cart is empty</p>
-              ) : (
-                <>
-                  {cart.map((item, index) => (
-                    <div key={index} className="cart__item">
-                      <span>{item.name}</span>
-                      <span>₦{item.price}</span>
-                      <button className="button button--danger" style={{ padding: "0.2rem 0.6rem", fontSize: "0.75rem" }}
-                        onClick={() => setCart(cart.filter((_, i) => i !== index))}>
-                        Remove
-                      </button>
+          <AnimatePresence>
+            {showCart && (
+              <motion.div
+                className="cart__dropdown"
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.25 }}
+              >
+                <h3>Your Order</h3>
+                {cart.length === 0 ? (
+                  <p
+                    style={{ color: "var(--text-muted)", fontSize: "0.875rem" }}
+                  >
+                    Your cart is empty
+                  </p>
+                ) : (
+                  <>
+                    {cart.map((item, index) => (
+                      <div key={index} className="cart__item">
+                        <span>{item.name}</span>
+                        <span>₦{item.price}</span>
+                        <button
+                          className="button button--danger"
+                          style={{
+                            padding: "0.2rem 0.6rem",
+                            fontSize: "0.75rem",
+                          }}
+                          onClick={() =>
+                            setCart(cart.filter((_, i) => i !== index))
+                          }
+                        >
+                          Remove
+                        </button>
+                      </div>
+                    ))}
+                    <div className="cart__total">
+                      Total: ₦{total.toLocaleString()}
                     </div>
-                  ))}
-                  <div className="cart__total">Total: ₦{total.toLocaleString()}</div>
-                  <button className="button button--primary" style={{ width: "100%", justifyContent: "center", marginTop: "0.5rem" }} onClick={handlePlaceOrder}>
-                    Place Order
-                  </button>
-                </>
-              )}
-            </div>
-          )}
-
+                    <button
+                      className="button button--primary"
+                      style={{
+                        width: "100%",
+                        justifyContent: "center",
+                        marginTop: "0.5rem",
+                      }}
+                      onClick={handlePlaceOrder}
+                    >
+                      Place Order
+                    </button>
+                  </>
+                )}
+              </motion.div>
+            )}
+          </AnimatePresence>
           {/* My Orders */}
           {myOrders.length > 0 && (
             <div className="my__orders">
               <h3 onClick={() => setShowOrders(!showOrders)}>
                 My Orders ({myOrders.length})
-                {showOrders ? <FaChevronUp style={{ color: "var(--gold)" }} /> : <FaChevronDown style={{ color: "var(--gold)" }} />}
+                {showOrders ? (
+                  <FaChevronUp style={{ color: "var(--gold)" }} />
+                ) : (
+                  <FaChevronDown style={{ color: "var(--gold)" }} />
+                )}
               </h3>
-              {showOrders && myOrders.map((order) => (
-                <div key={order.id} className="order__card">
-                  <div className="order__top">
-                    <span>#{order.id.slice(0, 6).toUpperCase()}</span>
-                    <span style={{ color: statusColor(order.status), fontSize: "0.8rem" }}>
-                      ● {order.status}
-                    </span>
+              {showOrders &&
+                myOrders.map((order) => (
+                  <div key={order.id} className="order__card">
+                    <div className="order__top">
+                      <span>#{order.id.slice(0, 6).toUpperCase()}</span>
+                      <span
+                        style={{
+                          color: statusColor(order.status),
+                          fontSize: "0.8rem",
+                        }}
+                      >
+                        ● {order.status}
+                      </span>
+                    </div>
+                    <div className="order__items">
+                      {order.items.map((item, i) => (
+                        <p key={i}>
+                          {item.name} —{" "}
+                          <span style={{ color: "var(--gold)" }}>
+                            ₦{item.price}
+                          </span>
+                        </p>
+                      ))}
+                    </div>
+                    <div className="order__bottom">
+                      <span className="order__total">
+                        ₦{Number(order.total).toLocaleString()}
+                      </span>
+                    </div>
                   </div>
-                  <div className="order__items">
-                    {order.items.map((item, i) => (
-                      <p key={i}>{item.name} — <span style={{ color: "var(--gold)" }}>₦{item.price}</span></p>
-                    ))}
-                  </div>
-                  <div className="order__bottom">
-                    <span className="order__total">₦{Number(order.total).toLocaleString()}</span>
-                  </div>
-                </div>
-              ))}
+                ))}
             </div>
           )}
         </div>
 
         {/* RIGHT COLUMN — Menu */}
-        <div>
-          <div className="food__menu">
+        <div style={{ flex: 1 }}>
+          <motion.div
+            className="food__menu"
+            initial="hidden"
+            animate="visible"
+            variants={{
+              hidden: {},
+              visible: { transition: { staggerChildren: 0.08 } },
+            }}
+          >
             {loadingMenu ? (
-              <p style={{ color: "var(--text-muted)", gridColumn: "1/-1" }}>Loading menu…</p>
+              <p style={{ color: "var(--text-muted)", gridColumn: "1/-1" }}>
+                Loading menu…
+              </p>
             ) : filteredMenu.length > 0 ? (
               filteredMenu.map((item) => (
-                <div className="image" key={item.id}>
+                <motion.div
+                  className="image"
+                  key={item.id}
+                  variants={{
+                    hidden: { opacity: 0, y: 20 },
+                    visible: { opacity: 1, y: 0 },
+                  }}
+                >
                   {item.image && <img src={item.image} alt={item.name} />}
                   <span>{item.name}</span>
                   <span>₦{Number(item.price).toLocaleString()}</span>
-                  <button className="button button--primary" onClick={() => setCart([...cart, item])}>
+                  <button
+                    className="button button--primary"
+                    onClick={() => setCart([...cart, item])}
+                  >
                     <FaCartArrowDown /> Add to order
                   </button>
-                </div>
+                </motion.div>
               ))
             ) : (
-              <p style={{ color: "var(--text-muted)", gridColumn: "1/-1" }}>No items found</p>
+              <p style={{ color: "var(--text-muted)", gridColumn: "1/-1" }}>
+                No items found
+              </p>
             )}
-          </div>
+          </motion.div>
         </div>
       </div>
 
       {/* Back to top */}
       {showBackToTop && (
-        <button className="button back-to-top" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
+        <button
+          className="button back-to-top"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        >
           <FaArrowUp />
         </button>
       )}
-    </>
+    </motion.div>
   );
 }

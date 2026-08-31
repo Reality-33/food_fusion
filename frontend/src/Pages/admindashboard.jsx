@@ -1,23 +1,32 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 import { FaBars } from "react-icons/fa";
 import { db } from "../firebase";
 import {
-  collection, addDoc, deleteDoc, doc, updateDoc, onSnapshot,
+  collection,
+  addDoc,
+  deleteDoc,
+  doc,
+  updateDoc,
+  onSnapshot,
 } from "firebase/firestore";
 import { Aside } from "../components/aside";
 import { Nav } from "../components/nav";
-import foodfusion from "../assets/foodfusion.png";
-
+import Logo from "../components/logo";
 export default function Admin() {
   const [activeSection, setActiveSection] = useState("menuSection");
   const [orders, setOrders] = useState([]);
   const [newOrders, setNewOrders] = useState(0);
-  const [lastSeen] = useState(() => localStorage.getItem("lastSeenOrders") || new Date().toISOString());
+  const [lastSeen] = useState(
+    () => localStorage.getItem("lastSeenOrders") || new Date().toISOString(),
+  );
 
   useEffect(() => {
     const unsubscribe = onSnapshot(collection(db, "orders"), (snapshot) => {
-      const allOrders = snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
+      const allOrders = snapshot.docs.map((doc) => ({
+        id: doc.id,
+        ...doc.data(),
+      }));
       setOrders(allOrders);
       const unseen = allOrders.filter((o) => o.createdAt > lastSeen).length;
       setNewOrders(unseen);
@@ -46,14 +55,18 @@ export default function Admin() {
   };
 
   return (
-    <>
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.4 }}
+    >
       <header>
         <div className="header__icons">
-          <div className="header__logo">
-            <Link to="/"><img src={foodfusion} alt="" className="header__image" /></Link>
-          </div>
+          <Logo />
           <div className="header__btn--container">
-            <button className="button"><FaBars /></button>
+            <button className="button">
+              <FaBars />
+            </button>
           </div>
         </div>
         <span className="admin-header-title">Food Fusion Admin</span>
@@ -61,10 +74,13 @@ export default function Admin() {
       </header>
 
       <main className="admin__dashboard">
-        <Aside activeSection={activeSection} onNavigate={handleNavigate} newOrders={newOrders} />
+        <Aside
+          activeSection={activeSection}
+          onNavigate={handleNavigate}
+          newOrders={newOrders}
+        />
 
         <section className="admin__content">
-
           {/* MENU SECTION */}
           <section
             id="menuSection"
@@ -79,7 +95,10 @@ export default function Admin() {
             id="orderSection"
             className={`admin__section ${activeSection === "orderSection" ? "active" : ""}`}
           >
-            <h3>Orders {newOrders > 0 && <span className="badge">{newOrders}</span>}</h3>
+            <h3>
+              Orders{" "}
+              {newOrders > 0 && <span className="badge">{newOrders}</span>}
+            </h3>
             <div className="orders__list">
               {orders.length === 0 ? (
                 <p style={{ color: "var(--text-muted)" }}>No orders yet</p>
@@ -88,19 +107,30 @@ export default function Admin() {
                   <div key={order.id} className="order__card">
                     <div className="order__top">
                       <span>#{order.id.slice(0, 6).toUpperCase()}</span>
-                      <span style={{ color: "var(--text-secondary)" }}>{order.userName}</span>
+                      <span style={{ color: "var(--text-secondary)" }}>
+                        {order.userName}
+                      </span>
                     </div>
                     <div className="order__items">
                       {order.items.map((item, i) => (
-                        <p key={i}>{item.name} — <span style={{ color: "var(--gold)" }}>₦{item.price}</span></p>
+                        <p key={i}>
+                          {item.name} —{" "}
+                          <span style={{ color: "var(--gold)" }}>
+                            ₦{item.price}
+                          </span>
+                        </p>
                       ))}
                     </div>
                     <div className="order__bottom">
-                      <span className="order__total">₦{Number(order.total).toLocaleString()}</span>
+                      <span className="order__total">
+                        ₦{Number(order.total).toLocaleString()}
+                      </span>
                       <select
                         className="order__status"
                         value={order.status}
-                        onChange={(e) => handleStatusUpdate(order.id, e.target.value)}
+                        onChange={(e) =>
+                          handleStatusUpdate(order.id, e.target.value)
+                        }
                       >
                         <option value="pending">Pending</option>
                         <option value="Preparing">Preparing</option>
@@ -113,10 +143,9 @@ export default function Admin() {
               )}
             </div>
           </section>
-
         </section>
       </main>
-    </>
+    </motion.div>
   );
 }
 
@@ -145,7 +174,10 @@ function Add() {
     } else {
       await addDoc(collection(db, "menu"), data);
     }
-    setFood(""); setPrice(""); setImage(""); setCategory("Food");
+    setFood("");
+    setPrice("");
+    setImage("");
+    setCategory("Food");
   }
 
   async function handleDelete(id) {
@@ -163,9 +195,24 @@ function Add() {
   return (
     <>
       <form className="admin__form" onSubmit={handleAdd}>
-        <input type="text" placeholder="Food name" value={food} onChange={(e) => setFood(e.target.value)} />
-        <input type="text" placeholder="Price (₦)" value={price} onChange={(e) => setPrice(e.target.value)} />
-        <input type="text" placeholder="Image URL" value={image} onChange={(e) => setImage(e.target.value)} />
+        <input
+          type="text"
+          placeholder="Food name"
+          value={food}
+          onChange={(e) => setFood(e.target.value)}
+        />
+        <input
+          type="text"
+          placeholder="Price (₦)"
+          value={price}
+          onChange={(e) => setPrice(e.target.value)}
+        />
+        <input
+          type="text"
+          placeholder="Image URL"
+          value={image}
+          onChange={(e) => setImage(e.target.value)}
+        />
         <select value={category} onChange={(e) => setCategory(e.target.value)}>
           <option value="Food">Food</option>
           <option value="Drink">Drink</option>
@@ -175,19 +222,41 @@ function Add() {
         </button>
       </form>
 
-      <div className="admin__food-list">
+      <motion.div
+        className="admin__food-list"
+        initial="hidden"
+        animate="visible"
+        variants={{
+          hidden: {},
+          visible: { transition: { staggerChildren: 0.06 } },
+        }}
+      >
         {items.map((item) => (
-          <div key={item.id} className="admin__food-card">
+          <motion.div
+            key={item.id}
+            className="admin__food-card"
+            variants={{
+              hidden: { opacity: 0, x: -10 },
+              visible: { opacity: 1, x: 0 },
+            }}
+          >
             <span className="admin__food--name">{item.name}</span>
             <span className="admi__food--price">{item.category}</span>
             <span className="admin__food--price">₦{item.price}</span>
             <div className="actions">
-              <button className="button" onClick={() => handleEdit(item)}>Edit</button>
-              <button className="button button--danger" onClick={() => handleDelete(item.id)}>Delete</button>
+              <button className="button" onClick={() => handleEdit(item)}>
+                Edit
+              </button>
+              <button
+                className="button button--danger"
+                onClick={() => handleDelete(item.id)}
+              >
+                Delete
+              </button>
             </div>
-          </div>
+          </motion.div>
         ))}
-      </div>
+      </motion.div>
     </>
   );
 }
