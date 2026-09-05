@@ -318,7 +318,7 @@ export default function Home() {
             <small>
               <h2>Services</h2>
               <p className="services__hero">
-                With lasting taste we satisfy not just your hunger — we bring
+                With lasting taste we satisfy not just your hunger ,we bring
                 the richness of Nigerian cuisine straight to your door.
               </p>
               <div className="service__items">
